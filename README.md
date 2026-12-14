@@ -59,3 +59,28 @@ If you are using a bundler, it is recommended to use `collectToObjects` instead.
 
 If you would like to improve this situation I encourage you to make a stab at
 [this Github issue](https://github.com/lancedb/flight-sql-js-client/issues/11).
+
+### Querying from a browser
+
+Point the browser client at a binary gRPC-Web endpoint, such as an Envoy proxy
+with the gRPC-Web filter in front of your Flight SQL server. Route
+`GetFlightInfo` and the server-streaming `DoGet` method on
+`arrow.flight.protocol.FlightService` to the same backend. For cross-origin
+deployments, configure the proxy to allow the application's origin and request
+headers and expose the gRPC status headers.
+
+```ts
+import { BrowserClient } from "@lancedb/arrow-flight-sql-client/browser";
+
+const client = new BrowserClient("https://flight.example.com");
+for await (const batch of client.query("SELECT 42 AS answer", {
+  headers: { authorization: `Bearer ${accessToken}` },
+})) {
+  console.log(batch.toArray());
+}
+```
+
+Supply a token issued by your application or configure authentication at the
+proxy. The browser client skips Flight's bidirectional username/password
+handshake. Query results must be available at the proxy endpoint. Pass an
+`AbortSignal` in the query options to cancel an in-flight request.

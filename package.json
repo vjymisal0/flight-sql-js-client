@@ -10,7 +10,8 @@
     "generate-protos": "cd protos && pbjs -t static-module -w commonjs -o ../src/generated/flight.js Flight.proto && pbts -o ../src/generated/flight.d.ts ../src/generated/flight.js && pbjs -t static-module -w commonjs -r fsql -o ../src/generated/flightsql.js FlightSql.proto && pbts -o ../src/generated/flightsql.d.ts ../src/generated/flightsql.js && pbjs -t static-module -w commonjs -o ../src/generated/any.js any.proto && pbts -o ../src/generated/any.d.ts ../src/generated/any.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "browser"
   ],
   "keywords": [
     "Arrow",
@@ -37,6 +38,7 @@
     "@grpc/proto-loader": "^0.8.1",
     "apache-arrow": "^21.2.0",
     "iter-ops": "^3.5.0",
+    "nice-grpc-web": "^3.3.13",
     "protobufjs": "^8.8.0"
   }
 }
